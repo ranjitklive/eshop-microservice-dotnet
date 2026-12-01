@@ -21,7 +21,7 @@ public class DeleteOrderCommandHandler : IRequestHandler<DeleteOrderCommand>
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
-    public async Task<Unit> Handle(DeleteOrderCommand request, CancellationToken cancellationToken)
+    public async Task Handle(DeleteOrderCommand request, CancellationToken cancellationToken)
     {
         var orderToDelete = await _orderRepository.GetByIdAsync(request.Id);
         if (orderToDelete == null) throw new NotFoundException(nameof(Order), request.Id);
@@ -29,7 +29,5 @@ public class DeleteOrderCommandHandler : IRequestHandler<DeleteOrderCommand>
         await _orderRepository.DeleteAsync(orderToDelete);
 
         _logger.LogInformation($"Order {orderToDelete.Id} is successfully deleted.");
-
-        return Unit.Value;
     }
 }

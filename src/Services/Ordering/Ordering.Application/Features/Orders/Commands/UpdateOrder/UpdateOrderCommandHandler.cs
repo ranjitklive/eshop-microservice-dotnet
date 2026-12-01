@@ -19,7 +19,7 @@ public class UpdateOrderCommandHandler : IRequestHandler<UpdateOrderCommand>
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
-    public async Task<Unit> Handle(UpdateOrderCommand request, CancellationToken cancellationToken)
+    public async Task Handle(UpdateOrderCommand request, CancellationToken cancellationToken)
     {
         var orderToUpdate = await _orderRepository.GetByIdAsync(request.Id);
         if (orderToUpdate == null)
@@ -32,7 +32,5 @@ public class UpdateOrderCommandHandler : IRequestHandler<UpdateOrderCommand>
         await _orderRepository.UpdateAsync(orderToUpdate);
 
         _logger.LogInformation($"Order {orderToUpdate.Id} is successfully updated.");
-
-        return Unit.Value;
     }
 }
